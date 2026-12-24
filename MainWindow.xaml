@@ -1,0 +1,52 @@
+<!-- 版本号：v1.3 -->
+<Window x:Class="AutoMosaic.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="自动马赛克 v1.3" Height="366" Width="480"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="自动马赛克 v1.3" FontSize="21" FontWeight="Bold" Margin="0,0,0,14" />
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock Text="窗口置顶" Width="70" VerticalAlignment="Center" />
+            <CheckBox x:Name="ChkTopmost" IsChecked="True" VerticalAlignment="Center" Click="ChkTopmost_Click" />
+            <TextBlock Text="配置文件改动会自动生效" FontSize="11" Foreground="Gray" Margin="18,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock Text="透明度" Width="70" VerticalAlignment="Center" />
+            <Slider x:Name="SldOpacity" Width="240" Minimum="0.05" Maximum="1" SmallChange="0.01"
+                    Value="0.6" VerticalAlignment="Center" ValueChanged="SldOpacity_ValueChanged" />
+            <TextBlock x:Name="LblOpacity" Text="60%" Width="42" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,14">
+            <TextBlock Text="块数量" Width="70" VerticalAlignment="Center" />
+            <TextBox x:Name="TxtCount" Width="56" Text="6" VerticalAlignment="Center" />
+            <Button Content="生成" Width="72" Margin="14,0,0,0" Click="BtnRebuild_Click" />
+            <TextBlock Text="1-40" FontSize="11" Foreground="Gray" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="一键归位" Width="132" Height="36" FontWeight="Bold" Click="BtnHome_Click" />
+            <Button x:Name="BtnQuote" Content="换鸡汤" Width="104" Height="36" Margin="12,0,0,0" Click="BtnQuote_Click" />
+            <Button x:Name="BtnToggle" Content="隐藏全部" Width="104" Height="36" Margin="12,0,0,0" Click="BtnToggle_Click" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="5" Text="每块右下角可拖拽缩放，块内可拖动位置；quotes.txt 改动自动生效"
+                   FontSize="11" Foreground="Gray" Margin="0,2,0,8" TextWrapping="Wrap" />
+
+        <TextBlock Grid.Row="6" x:Name="TxtStatus" Text="状态：就绪" Foreground="DimGray"
+                   TextWrapping="Wrap" VerticalAlignment="Bottom" />
+    </Grid>
+</Window>
